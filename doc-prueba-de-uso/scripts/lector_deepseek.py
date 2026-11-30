@@ -1,4 +1,5 @@
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -7,10 +8,15 @@ import time
 from pathlib import Path
 
 MODELO = "opencode-go/deepseek-v4.1-flash"
+VARIABLES_DE_CARPETA_DE_LA_TERMINAL = ("PWD", "OLDPWD")
 
 
 def avisar(texto):
     print(texto, file=sys.stderr, flush=True)
+
+
+def entorno_sin_carpeta_de_la_terminal():
+    return {k: v for k, v in os.environ.items() if k not in VARIABLES_DE_CARPETA_DE_LA_TERMINAL}
 
 
 def main():
@@ -39,7 +45,10 @@ def main():
         avisar(f"Lector {a.modelo} leyendo {documento.name}. Suele tardar de 30 segundos a 5 minutos.")
         inicio = time.time()
         try:
-            r = subprocess.run(comando, cwd=carpeta, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=a.plazo)
+            r = subprocess.run(
+                comando, cwd=carpeta, env=entorno_sin_carpeta_de_la_terminal(),
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=a.plazo,
+            )
         except subprocess.TimeoutExpired:
             avisar(f"El lector no termino en {a.plazo} segundos.")
             registro.write_text(f"plazo agotado tras {a.plazo} s\n", encoding="utf-8")

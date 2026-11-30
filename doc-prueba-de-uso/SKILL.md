@@ -31,10 +31,14 @@ datos». Resumir exige lo que está. Ejecutar exige lo que falta.
    corre, en primer plano, `uv run python -I scripts/lector_deepseek.py --documento seccion.md
    --encargo encargo.md --salida respuesta.md`. El programa copia la sección sola a una carpeta
    temporal, llama a `opencode run` con el agente `plan`, que no puede editar, y deja un registro
-   junto a la respuesta. Un PDF se pasa antes a texto, para que el lector vea lo mismo que el lector
-   humano. Si `opencode` no está o falla, el lector de reserva es `Agent` con modelo `haiku`. En la
-   primera prueba, sobre una nota de 12 páginas, DeepSeek cumplió la pauta en 117 segundos y encontró
-   3 cifras que no calzaban. Su encargo tiene 4 partes.
+   junto a la respuesta. También le quita a OpenCode las variables `PWD` y `OLDPWD`, porque
+   `opencode run` toma como proyecto la carpeta de `PWD`. El 29 de noviembre de 2026 esa era la
+   carpeta de la terminal, y la lectura se bloqueó desde la línea 566 de un documento de 3.236. Si
+   cambias el programa, corre `uv run python -I scripts/probar_lector_deepseek.py`, que usa un
+   OpenCode falso y no llama a ningún modelo. Un PDF se pasa antes a texto, para que el lector vea
+   lo mismo que el lector humano. Si `opencode` no está o falla, el lector de reserva es `Agent` con
+   modelo `haiku`. En la primera prueba, sobre una nota de 12 páginas, DeepSeek cumplió la pauta en
+   117 segundos y encontró 3 cifras que no calzaban. Su encargo tiene 4 partes.
    - El rol y la tarea, con la ruta exacta del archivo.
    - 2 o 3 preguntas que exigen haber leído (citar una línea, nombrar un elemento). Un lector que
      no leyó inventa, y esto lo delata.
