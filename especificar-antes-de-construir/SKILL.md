@@ -101,8 +101,10 @@ Si una respuesta es no, se vuelve a la fase que corresponde. La ficha no sigue c
 
 ### Fase 8. Aprobación
 
-Joaquín lee la ficha y la aprueba en el chat. El agente guarda la ficha en el repo y anota la aprobación con su fecha.
-Desde ese momento la ficha es el contrato del cambio.
+El agente le muestra la ficha completa en el texto del chat, no solo la ruta del archivo. Joaquín la lee ahí y la
+aprueba en el chat. El agente guarda la ficha en el repo y anota la aprobación con su fecha. Desde ese momento la ficha
+es el contrato del cambio. El 2 de diciembre de 2026 pidió aprobar una ficha dando solo su ruta y un resumen, y Joaquín
+respondió «las fichas siempre debes mostrármelas aquí en el texto».
 
 ## Después de aprobar. El flujo formal
 
